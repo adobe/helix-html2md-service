@@ -1,3 +1,10 @@
+## [2.23.10](https://github.com/adobe/helix-html2md-service/compare/v2.23.9...v2.23.10) (2026-12-03)
+
+
+### Bug Fixes
+
+* upgrade node runtime 22 > 24 ([192115d](https://github.com/adobe/helix-html2md-service/commit/192115d603f5c45fdc96da5fd7307c22ab82b554))
+
 ## [2.23.9](https://github.com/adobe/helix-html2md-service/compare/v2.23.8...v2.23.9) (2026-12-01)
 
 
