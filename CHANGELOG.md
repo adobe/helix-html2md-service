@@ -1,3 +1,10 @@
+## [2.23.14](https://github.com/adobe/helix-html2md-service/compare/v2.23.13...v2.23.14) (2026-12-15)
+
+
+### Bug Fixes
+
+* make media fetch timeout configurable via MEDIA_FETCH_TIMEOUT ([#1069](https://github.com/adobe/helix-html2md-service/issues/1069)) ([dca1dd1](https://github.com/adobe/helix-html2md-service/commit/dca1dd193340f7300883038743dbbd5e7ca4da8e))
+
 ## [2.23.13](https://github.com/adobe/helix-html2md-service/compare/v2.23.12...v2.23.13) (2026-12-15)
 
 
