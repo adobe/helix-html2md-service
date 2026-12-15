@@ -181,8 +181,9 @@ async function run(request, ctx) {
 
   let html;
   let res;
-  // limit response time of content provider to 10s
-  const signal = timeoutSignal(ctx.env?.HTML_FETCH_TIMEOUT || 10_000);
+  // limit response time of content provider (default 10s)
+  const htmlFetchTimeout = Number.parseInt(ctx.env?.HTML_FETCH_TIMEOUT, 10) || 10_000;
+  const signal = timeoutSignal(htmlFetchTimeout);
   try {
     res = await fetch(sourceUrl, {
       headers: reqHeaders,
@@ -218,7 +219,7 @@ async function run(request, ctx) {
     }
   } catch (e) {
     if (e instanceof AbortError) {
-      return error(ctx, `error fetching resource at ${sourceUrl}: timeout after 10s`, 504, 'warn');
+      return error(ctx, `error fetching resource at ${sourceUrl}: timeout after ${htmlFetchTimeout / 1000}s`, 504, 'warn');
     }
     return error(ctx, `error fetching resource at ${sourceUrl}: ${e.message}`, 502, 'warn');
   } finally {
@@ -290,7 +291,8 @@ async function run(request, ctx) {
     filter: resourceFilter,
     blobAgent: `html2md-${pkgJson.version}`,
     noCache,
-    fetchTimeout: 5000, // limit image fetches to 5s
+    // limit image fetches to 5s
+    fetchTimeout: Number.parseInt(ctx.env?.MEDIA_FETCH_TIMEOUT, 10) || 5_000,
     forceHttp1: true,
     disableExpectContinueHeader,
   });

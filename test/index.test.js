@@ -531,6 +531,26 @@ describe('Index Tests', () => {
     });
   });
 
+  it('honors MEDIA_FETCH_TIMEOUT for image fetches', async () => {
+    nock('https://www.example.com')
+      .get('/')
+      .replyWithFile(200, resolve(__testdir, 'fixtures', 'image-large.html'), {})
+      .get('/large.png')
+      .delay(100)
+      .reply(200, Buffer.alloc(16), {
+        'content-type': 'image/png',
+      });
+
+    const result = await main(createRequest(), {
+      log: console,
+      env: { ...DUMMY_ENV, MEDIA_FETCH_TIMEOUT: '10' },
+    });
+    assert.strictEqual(result.status, 200);
+    const body = await uncompress(result);
+    assert.match(body.markdown, /\[image0\]: about:error/);
+    assert.deepStrictEqual(body.media, []);
+  });
+
   it('returns 409 for several large images', async () => {
     const sizes = [24 * 1024 * 1024, 25 * 1024 * 1024];
     const hashes = ['1ed5bc62d0131875756fa12d396f3f9cf112c89ea', '120b6669c77e35fb2ad9563a4a048701b43948bd3'];
@@ -878,13 +898,13 @@ describe('Index Tests', () => {
       .delay(100)
       .reply(404);
 
-    const result = await main(reqUrl('/'), { log: console, env: { HTML_FETCH_TIMEOUT: 10 } });
+    const result = await main(reqUrl('/'), { log: console, env: { HTML_FETCH_TIMEOUT: '10' } });
     assert.strictEqual(result.status, 504);
     assert.strictEqual(await result.text(), '');
     assert.deepStrictEqual(result.headers.plain(), {
       'cache-control': 'no-store, private, must-revalidate',
       'content-type': 'text/plain; charset=utf-8',
-      'x-error': 'error fetching resource at https://www.example.com/: timeout after 10s',
+      'x-error': 'error fetching resource at https://www.example.com/: timeout after 0.01s',
       'x-severity': 'warn',
     });
   });
