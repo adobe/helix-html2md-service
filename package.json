@@ -26,7 +26,11 @@
     "awsRole!important": "${env.HLX_LAMBDA_ROLE}",
     "awsAttachAuthorizer": "helix-token-authorizer_v2",
     "fastlyServiceId!important": "",
-    "nodeVersion": 24
+    "nodeVersion": 24,
+    "params": {
+      "HTML_FETCH_TIMEOUT": "20000",
+      "MEDIA_FETCH_TIMEOUT": "15000"
+    }
   },
   "mocha": {
     "require": [
