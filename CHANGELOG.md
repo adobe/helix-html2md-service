@@ -1,3 +1,10 @@
+## [2.23.15](https://github.com/adobe/helix-html2md-service/compare/v2.23.14...v2.23.15) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @adobe/helix-html2md to v2.2.6 ([#1070](https://github.com/adobe/helix-html2md-service/issues/1070)) ([df94d0f](https://github.com/adobe/helix-html2md-service/commit/df94d0f4f9656a2b8b671120d127559c7199cb5b))
+
 ## [2.23.14](https://github.com/adobe/helix-html2md-service/compare/v2.23.13...v2.23.14) (2026-12-15)
 
 
