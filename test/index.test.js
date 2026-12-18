@@ -12,10 +12,11 @@
 
 /* eslint-env mocha */
 import { readFile } from 'fs/promises';
+import dns from 'node:dns';
 import assert from 'assert';
 import { resolve } from 'path';
 import { Request } from '@adobe/fetch';
-import { main } from '../src/index.js';
+import { main, createImageFilter } from '../src/index.js';
 import { Nock, uncompress } from './utils.js';
 
 function reqUrl(path = '/', init = {}) {
@@ -55,6 +56,18 @@ function createRequest(body = {}) {
 
 describe('Index Tests', () => {
   let nock;
+  let origLookup;
+  before(() => {
+    // the mediahandler resolves image hosts to reject internal addresses (SSRF protection),
+    // so pretend that all (nocked) hosts resolve to a public address.
+    origLookup = dns.promises.lookup;
+    dns.promises.lookup = async () => [{ address: '93.184.215.14', family: 4 }];
+  });
+
+  after(() => {
+    dns.promises.lookup = origLookup;
+  });
+
   beforeEach(() => {
     nock = new Nock().env();
     delete process.env.AWS_PROFILE;
@@ -907,5 +920,22 @@ describe('Index Tests', () => {
       'x-error': 'error fetching resource at https://www.example.com/: timeout after 0.01s',
       'x-severity': 'warn',
     });
+  });
+});
+
+describe('createImageFilter Tests', () => {
+  const filter = createImageFilter([], 'owner', 'repo');
+
+  it('excludes media images of the same site', () => {
+    assert.strictEqual(filter('https://main--repo--owner.aem.page/media_123.png'), false);
+    assert.strictEqual(filter('https://main--repo--owner.aem.live/media_123.png'), false);
+  });
+
+  it('includes other images', () => {
+    assert.strictEqual(filter('https://www.example.com/media_123.png'), true);
+  });
+
+  it('falls back to the base filter for invalid urls', () => {
+    assert.strictEqual(filter('not a url'), true);
   });
 });
