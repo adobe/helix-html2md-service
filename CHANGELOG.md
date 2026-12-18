@@ -1,3 +1,10 @@
+## [2.23.16](https://github.com/adobe/helix-html2md-service/compare/v2.23.15...v2.23.16) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @adobe/helix-mediahandler to v5 ([#1066](https://github.com/adobe/helix-html2md-service/issues/1066)) ([8c65877](https://github.com/adobe/helix-html2md-service/commit/8c658777141f79d4c0ec7d80ea51aaa473802168))
+
 ## [2.23.15](https://github.com/adobe/helix-html2md-service/compare/v2.23.14...v2.23.15) (2026-12-16)
 
 
