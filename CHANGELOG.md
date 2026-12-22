@@ -1,3 +1,10 @@
+## [2.23.18](https://github.com/adobe/helix-html2md-service/compare/v2.23.17...v2.23.18) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @aws-sdk/lib-storage to v3.1186.0 ([#1073](https://github.com/adobe/helix-html2md-service/issues/1073)) ([4768eed](https://github.com/adobe/helix-html2md-service/commit/4768eedb4553d90598bf6647194cf025714fadc7))
+
 ## [2.23.17](https://github.com/adobe/helix-html2md-service/compare/v2.23.16...v2.23.17) (2026-12-18)
 
 
